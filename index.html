@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sara &#128150;</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#a13b63">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* === TODO TU CSS ORIGINAL SIN CAMBIOS === */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(to bottom,#f3c6d3,#e8aebe);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+.loader{
+  position:fixed;
+  inset:0;
+  background:#f3c6d3;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  color:#a13b63;
+  z-index:1000;
+  animation:fadeOut 2s forwards 2.8s;
+}
+@keyframes fadeOut{to{opacity:0;visibility:hidden;}}
+.container{
+  width:95%;
+  max-width:900px;
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  padding:40px 25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  transform:translateY(100%) scale(0.9);
+  opacity:0;
+  animation:openCard 1.2s forwards 3s;
+  overflow-y:auto;
+  max-height:90vh;
+  position:relative;
+}
+@keyframes openCard{to{transform:translateY(0) scale(1);opacity:1;}}
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:55px;
+  color:#a13b63;
+  margin-bottom:20px;
+}
+.text{
+  font-size:22px;
+  color:#a13b63;
+  line-height:1.6;
+  margin-bottom:30px;
+}
+.heart-wrapper{
+  display:inline-block;
+  cursor:pointer;
+  margin-bottom:50px;
+}
+.heart{
+  font-size:48px;
+  animation:heartbeat 1.4s infinite;
+}
+.heart-text{
+  font-size:12px;
+  color:#a13b63;
+  letter-spacing:2px;
+  margin-top:6px;
+}
+@keyframes heartbeat{
+  0%,40%,100%{transform:scale(1);}
+  25%{transform:scale(1.15);}
+  60%{transform:scale(1.18);}
+}
+.scroll-indicator{
+  position:sticky;
+  bottom:15px;
+  margin-top:20px;
+  text-align:center;
+  color:#a13b63;
+  animation:floatArrow 1.6s infinite;
+}
+.arrow{
+  margin:6px auto;
+  width:18px;
+  height:18px;
+  border-right:3px solid #a13b63;
+  border-bottom:3px solid #a13b63;
+  transform:rotate(45deg);
+}
+@keyframes floatArrow{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(6px);}
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:20px;
+  margin:40px 0;
+}
+.card{
+  background:#fff;
+  border-radius:15px;
+  padding:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+  cursor:pointer;
+  transition:.3s;
+}
+.card:hover{transform:scale(1.05);}
+.card img{
+  width:100%;
+  border-radius:10px;
+  display:block;
+}
+.card p{
+  margin-top:8px;
+  font-size:14px;
+  color:#666;
+}
+.subtitle{
+  letter-spacing:3px;
+  font-size:14px;
+  color:#a13b63;
+  margin-bottom:12px;
+}
+.timer-box{
+  background:#fbe7ee;
+  padding:16px;
+  border-radius:20px;
+  font-size:22px;
+  color:#a13b63;
+}
+.music-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  border:none;
+  background:#fff;
+  font-size:26px;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.music-btn.playing{
+  background:#ffe3ec;
+  animation:heartbeat 1.2s infinite;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:10000;
+}
+.modal.show{opacity:1;pointer-events:auto;}
+.modal-content{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  max-width:320px;
+  text-align:center;
+}
+.final{
+  margin-top:40px;
+  font-family:'Great Vibes',cursive;
+  font-size:32px;
+  color:#a13b63;
+  opacity:0;
+  transition:1s;
+}
+.final.show{opacity:1;}
+</style>
+</head>
+
+<body>
+
+<div class="loader">Cargando nuestra historia…</div>
+
+<div class="container" id="card">
+
+<h1>Para Sara</h1>
+
+<div class="text">
+Si tuviera que elegir un lugar seguro,<br><br>
+sería a tu lado.<br><br>
+Cuanto más tiempo estoy contigo,<br><br>
+más te amo.
+</div>
+
+<div class="heart-wrapper" id="heartBtn">
+  <div class="heart">&#10084;&#65039;</div>
+  <div class="heart-text">TÓCAME</div>
+</div>
+
+<div class="scroll-indicator" id="scrollHint">
+<span>DESLIZA</span>
+<div class="arrow"></div>
+</div>
+
+<div class="grid">
+<div class="card" data-fecha="24-01-26" data-texto="Paseo al parque de diversiones, risas infinitas y recuerdos eternos.">
+<img src="foto1.jpg">
+<p>Tócalo &#128149;</p>
+</div>
+
+<div class="card" data-fecha="24-01-26" data-texto="Una tarde juntitos en el parque, disfrutando cada instante.">
+<img src="foto2.jpg">
+<p>Tócalo &#128149;</p>
+</div>
+
+<div class="card" data-fecha="30-01-26" data-texto="Nuestro primer aniversario y la promesa de una vida juntos.">
+<img src="foto3.jpg">
+<p>Tócalo &#128149;</p>
+</div>
+
+<div class="card" data-fecha="28-01-26" data-texto="Salida juntitos y celebración adelantada de mi cumpleaños.">
+<img src="foto4.jpg">
+<p>Tócalo &#128149;</p>
+</div>
+</div>
+
+<div class="subtitle">MI AMOR POR TI COMENZÓ HACE:</div>
+<div class="timer-box" id="contador"></div>
+
+<div class="final" id="finalMsg">
+Y si tuviera otra vida… también te elegiría a ti.
+</div>
+
+</div>
+
+<button class="music-btn" id="musicBtn">
+<span id="musicIcon">&#128263;</span>
+</button>
+
+<audio id="music" src="amor.mp3" preload="auto" loop></audio>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3 id="fecha"></h3>
+<p id="texto"></p>
+<p id="cerrar" style="cursor:pointer;color:#c83c6f;margin-top:15px;">Cerrar</p>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const contador=document.getElementById("contador");
+const modal=document.getElementById("modal");
+const fecha=document.getElementById("fecha");
+const texto=document.getElementById("texto");
+const cerrar=document.getElementById("cerrar");
+const music=document.getElementById("music");
+const btn=document.getElementById("musicBtn");
+const icon=document.getElementById("musicIcon");
+const card=document.getElementById("card");
+const scrollHint=document.getElementById("scrollHint");
+const finalMsg=document.getElementById("finalMsg");
+const heartBtn=document.getElementById("heartBtn");
+
+music.volume=0.25;
+let playing=false;
+
+/* CONTADOR */
+const inicio=new Date("2025-01-30T00:00:00").getTime();
+setInterval(()=>{
+  const d=Date.now()-inicio;
+  contador.textContent=
+  `${Math.floor(d/864e5)}d ${Math.floor(d%864e5/36e5)}h ${Math.floor(d%36e5/6e4)}m ${Math.floor(d%6e4/1000)}s`;
+},1000);
+
+/* GALERÍA */
+document.querySelectorAll(".card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    fecha.textContent=card.dataset.fecha;
+    texto.textContent=card.dataset.texto;
+    modal.classList.add("show");
+  });
+});
+
+cerrar.addEventListener("click",()=>modal.classList.remove("show"));
+
+/* MÚSICA */
+function actualizar(){
+  icon.innerHTML = playing ? "&#128266;" : "&#128263;";
+  btn.classList.toggle("playing",playing);
+}
+
+btn.addEventListener("click",()=>{
+  playing=!playing;
+  playing?music.play().catch(()=>{}):music.pause();
+  actualizar();
+});
+
+heartBtn.addEventListener("click",()=>{
+  fecha.innerHTML="&#128150;";
+  texto.textContent="Siempre serás mi lugar favorito en el mundo.";
+  modal.classList.add("show");
+  if(!playing){
+    music.play().catch(()=>{});
+    playing=true;
+    actualizar();
+  }
+});
+
+/* SCROLL */
+card.addEventListener("scroll",()=>{
+  scrollHint.style.opacity=card.scrollTop>50?0:1;
+  if(card.scrollTop+card.clientHeight>=card.scrollHeight-20){
+    finalMsg.classList.add("show");
+  }
+});
+
+/* SERVICE WORKER */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("service-worker.js");
+}
+
+/* BLINDAJE AUDIO */
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    music.pause();
+    playing=false;
+    actualizar();
+  }
+});
+
+window.addEventListener("pagehide",()=>{
+  music.pause();
+  playing=false;
+  actualizar();
+});
+
+});
+</script>
+
+</body>
+</html>
